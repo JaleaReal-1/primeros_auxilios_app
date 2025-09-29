@@ -1,4 +1,4 @@
-package com.orbit.configuration.ui.components
+package com.example.firstaid.guide.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -8,7 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.orbit.configuration.data.local.entity.Contact
+import com.example.firstaid.guide.data.local.entity.Contact
 
 @Composable
 fun ContactItem(

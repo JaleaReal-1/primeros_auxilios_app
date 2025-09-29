@@ -1,4 +1,4 @@
-package com.orbit.configuration.ui
+package com.example.firstaid.guide.ui.screens
 
 
 import androidx.compose.foundation.layout.*
@@ -10,11 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import kotlinx.coroutines.launch
-import com.orbit.configuration.data.local.entity.Contact
+import com.example.firstaid.guide.data.repository.ContactRepository
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
-import com.orbit.configuration.ContactViewModel
+import com.example.firstaid.guide.data.local.entity.Contact
+import com.example.firstaid.guide.ui.ContactViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -1,3 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FirstAidGuide</string>
+
+    <!-- Login -->
+    <string name="login_title">EMERGENCY FIRST AID</string>
+    <string name="login_subtitle">Accede a tu centro de emergencias</string>
+    <string name="email_label">Correo electrónico</string>
+    <string name="password_label">Contraseña</string>
+    <string name="login_button">ACCESO DE EMERGENCIA</string>
+    <string name="guest_button">CONTINUAR SIN CUENTA</string>
+    <string name="first_time">¿Primera vez en el sistema?</string>
+    <string name="activate_account">ACTIVAR CUENTA DE EMERGENCIA</string>
+
+    <!-- Perfil / Registro -->
+    <string name="guest_mode">Modo Invitado</string>
+    <string name="create_account">CREAR CUENTA</string>
+    <string name="continue_guest">CONTINUAR COMO INVITADO</string>
+    <string name="my_profile">Mi Perfil</string>
+    <string name="edit_profile">EDITAR PERFIL</string>
+    <string name="logout">CERRAR SESIÓN</string>
+
+    <!-- Configuración -->
+    <string name="settings">Configuración</string>
+    <string name="app_prefs">Preferencias de la aplicación</string>
+    <string name="dark_mode">Modo oscuro</string>
+    <string name="dark_mode_desc">Cambiar a tema oscuro</string>
+    <string name="language_region">Idioma y región</string>
+    <string name="change_language">Cambiar idioma</string>
+    <string name="select_language">Seleccionar idioma</string>
+    <string name="system">Sistema</string>
+    <string name="spanish">Español</string>
+    <string name="english">Inglés</string>
+    <string name="accept">Aceptar</string>
+
+    <!-- Emergencia -->
+    <string name="emergency">Emergencia</string>
+    <string name="quick_guides">Guías Rápidas</string>
+    <string name="view_steps">Ver pasos</string>
+    <string name="emergency_numbers">Números de Emergencia</string>
+
+    <!-- Aprender / Contenido -->
+    <string name="learning_center">Centro de Aprendizaje</string>
+    <string name="first_aid">Primeros Auxilios</string>
+    <string name="search_categories">Buscar categorías...</string>
+    <string name="available_categories">Categorías Disponibles</string>
+    <string name="guides_available">Guías Disponibles</string>
+    <string name="procedures">Procedimientos</string>
+    <string name="no_guides">No hay guías disponibles</string>
+    <string name="loading_guides">Cargando procedimientos...</string>
+    <string name="preparing_guides">Preparando guías médicas</string>
 </resources>

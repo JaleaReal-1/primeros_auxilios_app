@@ -8,7 +8,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.firstaid.guide.ui.screens.AprenderScreen
+import com.example.firstaid.guide.ui.screens.AprenderScreen
 
 // Definir las pantallas disponibles
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
@@ -26,6 +26,7 @@ fun BottomNavigationBar(navController: NavHostController) {
         Screen.Emergencia,
         Screen.Perfil,
         Screen.Configuracion
+
     )
 
     NavigationBar {

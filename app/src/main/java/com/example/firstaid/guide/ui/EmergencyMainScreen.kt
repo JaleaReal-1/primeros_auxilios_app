@@ -1,5 +1,6 @@
-package com.orbit.configuration
+package com.example.firstaid.guide.ui
 
+import android.R.attr.contentDescription
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -13,6 +14,9 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -25,17 +29,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.firstaid.guide.R
+import com.example.firstaid.guide.data.ContentDao
+import com.example.firstaid.guide.data.ContentEntity
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.res.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EmergencyMainScreen(navController: NavController) {
+fun EmergencyMainScreen(navController: NavController, contentDao: ContentDao? = null) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        "Primeros Auxilios - Emergencia",
-                        color = Color.White,
+                        stringResource(R.string.emergency),
+                        color = MaterialTheme.colorScheme.onPrimary,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -44,12 +53,12 @@ fun EmergencyMainScreen(navController: NavController) {
                         Icon(
                             Icons.Filled.ArrowBack,
                             contentDescription = "Volver",
-                            tint = Color.White
+                            tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFFD32F2F)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             )
         }
@@ -58,14 +67,7 @@ fun EmergencyMainScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFFF5F5F5),
-                            Color(0xFFE3F2FD)
-                        )
-                    )
-                )
+                .background(MaterialTheme.colorScheme.background)
         ) {
             // Imagen de fondo sutil
             Image(
@@ -99,7 +101,7 @@ fun EmergencyMainScreen(navController: NavController) {
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Sección: Guías rápidas de primeros auxilios
-                FirstAidQuickGuides()
+                FirstAidQuickGuides(navController = navController, contentDao = contentDao)
 
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -114,7 +116,7 @@ fun EmergencyMainScreen(navController: NavController) {
 fun EmergencyBanner() {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFD32F2F)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
         shape = RoundedCornerShape(16.dp)
     ) {
         Row(
@@ -124,7 +126,7 @@ fun EmergencyBanner() {
             Icon(
                 Icons.Filled.Warning,
                 contentDescription = "Emergencia",
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(40.dp)
             )
 
@@ -134,12 +136,12 @@ fun EmergencyBanner() {
                 Text(
                     "¡EMERGENCIA!",
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 20.sp
                 )
                 Text(
                     "Mantén la calma y sigue las instrucciones",
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
                     fontSize = 14.sp
                 )
             }
@@ -151,7 +153,7 @@ fun EmergencyBanner() {
 fun EmergencyContactSection(navController: NavController) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
@@ -164,7 +166,7 @@ fun EmergencyContactSection(navController: NavController) {
                 Icon(
                     Icons.Filled.Warning,
                     contentDescription = "Contactos",
-                    tint = Color(0xFFD32F2F),
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -172,7 +174,7 @@ fun EmergencyContactSection(navController: NavController) {
                     text = "Contactos de Emergencia",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = Color(0xFFD32F2F)
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
 
@@ -189,7 +191,7 @@ fun EmergencyContactSection(navController: NavController) {
             Button(
                 onClick = { navController.navigate("contactList") },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text("Gestionar Contactos", fontWeight = FontWeight.Bold)
             }
@@ -201,7 +203,7 @@ fun EmergencyContactSection(navController: NavController) {
 fun EmergencyAssessmentSection(navController: NavController) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
@@ -214,7 +216,7 @@ fun EmergencyAssessmentSection(navController: NavController) {
                 Icon(
                     Icons.Filled.Info,
                     contentDescription = "Evaluación",
-                    tint = Color(0xFF1976D2),
+                    tint = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -222,7 +224,7 @@ fun EmergencyAssessmentSection(navController: NavController) {
                     text = "Evaluación de Emergencia",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = Color(0xFF1976D2)
+                    color = MaterialTheme.colorScheme.secondary
                 )
             }
 
@@ -239,7 +241,7 @@ fun EmergencyAssessmentSection(navController: NavController) {
             Button(
                 onClick = { navController.navigate("emergencyAssessment") },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1976D2))
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Text("Iniciar evaluación", fontWeight = FontWeight.Bold)
             }
@@ -248,12 +250,38 @@ fun EmergencyAssessmentSection(navController: NavController) {
 }
 
 @Composable
-fun FirstAidQuickGuides() {
+fun FirstAidQuickGuides(navController: NavController, contentDao: ContentDao?) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
+        val items = remember { mutableStateListOf<ContentEntity>() }
+
+        LaunchedEffect(contentDao) {
+            val preferredOrder = listOf(
+                "RCP básico",
+                "Hemorragia nasal",
+                "Quemadura leve",
+                "Descarga eléctrica"
+            )
+
+            val all = try { contentDao?.getTop(50) ?: emptyList() } catch (e: Exception) { emptyList() }
+
+            // Ordena por prioridad definida y completa hasta 4 elementos
+            val prioritized = all.sortedBy { c ->
+                val idx = preferredOrder.indexOfFirst { it.equals(c.title, ignoreCase = true) }
+                if (idx == -1) Int.MAX_VALUE else idx
+            }
+            val selected = prioritized.take(4).ifEmpty { all.take(4) }
+
+            items.clear()
+            items.addAll(selected)
+        }
+
+        val isDark = isSystemInDarkTheme()
+        val sectionTitleColor = MaterialTheme.colorScheme.onSurface
+
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
@@ -264,61 +292,52 @@ fun FirstAidQuickGuides() {
                 Icon(
                     Icons.Filled.Favorite,
                     contentDescription = "Primeros auxilios",
-                    tint = Color(0xFF388E3C),
+                    tint = sectionTitleColor,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Guías Rápidas",
+                    text = stringResource(R.string.quick_guides),
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = Color(0xFF388E3C)
+                    color = sectionTitleColor
                 )
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Tarjetas de guías rápidas
-            Row(modifier = Modifier.fillMaxWidth()) {
-                // Guía 1: RCP
-                QuickGuideCard(
-                    title = "RCP Básico",
-                    description = "Reanimación cardiopulmonar",
-                    color = Color(0xFFE53935),
-                    modifier = Modifier.weight(1f)
-                )
+            // Tarjetas de guías rápidas dinámicas (hasta 4)
+            val colors = listOf(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.tertiary,
+                MaterialTheme.colorScheme.primary
+            )
 
-                Spacer(modifier = Modifier.width(12.dp))
+            val cardTitleColor = MaterialTheme.colorScheme.onSurface
 
-                // Guía 2: Hemorragias
-                QuickGuideCard(
-                    title = "Hemorragias",
-                    description = "Control de sangrado",
-                    color = Color(0xFF3949AB),
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                // Guía 3: Quemaduras
-                QuickGuideCard(
-                    title = "Quemaduras",
-                    description = "Primeros auxilios",
-                    color = Color(0xFFF57C00),
-                    modifier = Modifier.weight(1f)
-                )
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                // Guía 4: Atragantamiento
-                QuickGuideCard(
-                    title = "Atragantamiento",
-                    description = "Maniobra de Heimlich",
-                    color = Color(0xFF7B1FA2),
-                    modifier = Modifier.weight(1f)
-                )
+            for (rowIndex in 0 until 2) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    for (colIndex in 0 until 2) {
+                        val i = rowIndex * 2 + colIndex
+                        val item = items.getOrNull(i)
+                        if (item != null) {
+                            QuickGuideCard(
+                                title = item.title,
+                                description = stringResource(R.string.view_steps),
+                                color = colors[i % colors.size],
+                                modifier = Modifier.weight(1f),
+                                titleColorOverride = cardTitleColor
+                            ) {
+                                navController.navigate("steps/${item.id}")
+                            }
+                        } else {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                        if (colIndex == 0) Spacer(modifier = Modifier.width(12.dp))
+                    }
+                }
+                if (rowIndex == 0) Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }
@@ -329,12 +348,15 @@ fun QuickGuideCard(
     title: String,
     description: String,
     color: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    titleColorOverride: Color = Color.Unspecified,
+    onClick: (() -> Unit)? = null
 ) {
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.1f)),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(12.dp),
+        onClick = { onClick?.invoke() }
     ) {
         Column(
             modifier = Modifier
@@ -345,7 +367,7 @@ fun QuickGuideCard(
             Text(
                 text = title,
                 fontWeight = FontWeight.Bold,
-                color = color,
+                color = if (titleColorOverride == Color.Unspecified) color else titleColorOverride,
                 textAlign = TextAlign.Center,
                 fontSize = 14.sp
             )
@@ -364,17 +386,17 @@ fun QuickGuideCard(
 fun EmergencyNumbersSection() {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = "Números de Emergencia",
+                text = stringResource(R.string.emergency_numbers),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
-                color = Color(0xFFD32F2F)
+                color = MaterialTheme.colorScheme.primary
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -400,12 +422,12 @@ fun EmergencyNumberItem(service: String, number: String) {
         Box(
             modifier = Modifier
                 .size(40.dp)
-                .background(Color(0xFFD32F2F), shape = RoundedCornerShape(8.dp)),
+                .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = number.take(2),
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp
             )
@@ -417,22 +439,23 @@ fun EmergencyNumberItem(service: String, number: String) {
             Text(
                 text = service,
                 fontWeight = FontWeight.Medium,
-                fontSize = 16.sp
+                fontSize = 16.sp,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = number,
-                color = Color(0xFF757575),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp
             )
         }
 
         Text(
             text = "LLAMAR",
-            color = Color(0xFFD32F2F),
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
             modifier = Modifier
-                .background(Color(0x1AD32F2F), shape = RoundedCornerShape(4.dp))
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), shape = RoundedCornerShape(4.dp))
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         )
     }

@@ -1,58 +1,72 @@
 package com.example.firstaid.guide.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+import androidx.compose.ui.graphics.Color
+import com.example.firstaid.guide.ui.theme.AppShapes
+import com.example.firstaid.guide.ui.theme.AppTypography
+import com.example.firstaid.guide.ui.theme.BackgroundColor
+import com.example.firstaid.guide.ui.theme.EmergencyRed
+import com.example.firstaid.guide.ui.theme.ErrorColor
+import com.example.firstaid.guide.ui.theme.OnBackgroundColor
+import com.example.firstaid.guide.ui.theme.OnPrimaryColor
+import com.example.firstaid.guide.ui.theme.OnSecondaryColor
+import com.example.firstaid.guide.ui.theme.OnSurfaceColor
+import com.example.firstaid.guide.ui.theme.PrimaryDarkRed
+import com.example.firstaid.guide.ui.theme.PrimaryLightRed
+import com.example.firstaid.guide.ui.theme.PrimaryRed
+import com.example.firstaid.guide.ui.theme.SecondaryDarkRed
+import com.example.firstaid.guide.ui.theme.SecondaryLightRed
+import com.example.firstaid.guide.ui.theme.SecondaryRed
+import com.example.firstaid.guide.ui.theme.SurfaceColor
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = PrimaryRed,
+    primaryContainer = PrimaryDarkRed,
+    secondary = SecondaryRed,
+    secondaryContainer = SecondaryDarkRed,
+    background = BackgroundColor,
+    surface = SurfaceColor,
+    error = ErrorColor,
+    onPrimary = OnPrimaryColor,
+    onSecondary = OnSecondaryColor,
+    onBackground = OnBackgroundColor,
+    onSurface = OnSurfaceColor,
+    tertiary = EmergencyRed
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColorScheme = darkColorScheme(
+    primary = PrimaryLightRed,
+    primaryContainer = PrimaryRed,
+    secondary = SecondaryLightRed,
+    secondaryContainer = SecondaryRed,
+    background = Color(0xFF121212),
+    surface = Color(0xFF1E1E1E),
+    error = Color(0xFFCF6679),
+    onPrimary = Color.Black,
+    onSecondary = Color.Black,
+    onBackground = Color.White,
+    onSurface = Color.White,
 )
 
 @Composable
-fun FirstAidGuideTheme(
+fun FirstAidTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (darkTheme) {
+        DarkColorScheme
+    } else {
+        LightColorScheme
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = AppTypography,
+        shapes = AppShapes,
         content = content
     )
 }

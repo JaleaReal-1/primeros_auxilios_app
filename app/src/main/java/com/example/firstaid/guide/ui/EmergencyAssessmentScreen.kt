@@ -1,4 +1,4 @@
-package com.orbit.configuration
+package com.example.firstaid.guide.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

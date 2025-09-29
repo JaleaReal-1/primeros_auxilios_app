@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FirstAidGuide</string>
+
+    <!-- Login -->
+    <string name="login_title">EMERGENCY FIRST AID</string>
+    <string name="login_subtitle">Access your emergency center</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="login_button">EMERGENCY ACCESS</string>
+    <string name="guest_button">CONTINUE AS GUEST</string>
+    <string name="first_time">First time?</string>
+    <string name="activate_account">ACTIVATE EMERGENCY ACCOUNT</string>
+
+    <!-- Profile / Register -->
+    <string name="guest_mode">Guest Mode</string>
+    <string name="create_account">CREATE ACCOUNT</string>
+    <string name="continue_guest">CONTINUE AS GUEST</string>
+    <string name="my_profile">My Profile</string>
+    <string name="edit_profile">EDIT PROFILE</string>
+    <string name="logout">LOG OUT</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="app_prefs">App preferences</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="dark_mode_desc">Switch to dark theme</string>
+    <string name="language_region">Language and region</string>
+    <string name="change_language">Change language</string>
+    <string name="select_language">Select language</string>
+    <string name="system">System</string>
+    <string name="spanish">Spanish</string>
+    <string name="english">English</string>
+    <string name="accept">Accept</string>
+
+    <!-- Emergency -->
+    <string name="emergency">Emergency</string>
+    <string name="quick_guides">Quick Guides</string>
+    <string name="view_steps">View steps</string>
+    <string name="emergency_numbers">Emergency Numbers</string>
+
+    <!-- Learn / Content -->
+    <string name="learning_center">Learning Center</string>
+    <string name="first_aid">First Aid</string>
+    <string name="search_categories">Search categories...</string>
+    <string name="available_categories">Available Categories</string>
+    <string name="guides_available">Available Guides</string>
+    <string name="procedures">Procedures</string>
+    <string name="no_guides">No guides available</string>
+    <string name="loading_guides">Loading procedures...</string>
+    <string name="preparing_guides">Preparing medical guides</string>
+</resources>
+
